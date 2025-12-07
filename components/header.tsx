@@ -7,33 +7,29 @@ import { Button } from "@/components/ui/button"
 import Image from "next/image"
 
 const navigation = [
-  { name: "Inicio", href: "#inicio" },
-  { name: "Acerca de", href: "#about" },
-  { name: "Valores", href: "#values" },
-  { name: "Portafolio de Servicios", href: "#services" },
-  { name: "Por qué elegirnos", href: "#features" },
-  { name: "Contacto", href: "#contact" },
+  { name: "Inicio", href: "/" },
+  { name: "Portafolio de Servicios", href: "/#services" }, 
+  { name: "Acerca de", href: "/about" },
+  { name: "Valores", href: "/values" },
+  { name: "Por qué elegirnos", href: "/features" }, 
+  { name: "Contacto", href: "/contact" },
 ]
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  const handleNavClick = (href: string) => {
-    if (href === "#inicio") {
-      window.scrollTo({ top: 0, behavior: "smooth" })
-    } else {
-      const element = document.querySelector(href)
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" })
-      }
-    }
+  const handleNavClick = () => {
     setMobileMenuOpen(false)
   }
 
   const handleQuoteClick = () => {
-    const quoteSection = document.getElementById('cotizacion')
-    if (quoteSection) {
-      quoteSection.scrollIntoView({ behavior: "smooth" })
+    if (window.location.pathname === "/") {
+      const quoteSection = document.getElementById('cotizacion')
+      if (quoteSection) {
+        quoteSection.scrollIntoView({ behavior: "smooth" })
+      }
+    } else {
+      window.location.href = '/#cotizacion'
     }
     setMobileMenuOpen(false)
   }
@@ -46,8 +42,8 @@ export default function Header() {
             <Image
               src="/logo.png"
               alt="BIOSOLUCIONES LAB"
-              width={180}
-              height={50}
+              width={360}
+              height={100}
               className="h-12 w-auto object-contain"
               priority
             />
@@ -56,13 +52,14 @@ export default function Header() {
 
         <div className="hidden gap-1 md:flex">
           {navigation.map((item) => (
-            <button
+            <Link
               key={item.name}
-              onClick={() => handleNavClick(item.href)}
+              href={item.href}
+              onClick={handleNavClick}
               className="rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary/10 hover:text-primary"
             >
               {item.name}
-            </button>
+            </Link>
           ))}
         </div>
 
@@ -75,7 +72,10 @@ export default function Header() {
             Solicitar Cotización
           </Button>
 
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="inline-flex md:hidden">
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
+            className="inline-flex md:hidden"
+          >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
@@ -85,13 +85,14 @@ export default function Header() {
         <div className="border-t border-border md:hidden">
           <div className="space-y-1 px-4 py-4">
             {navigation.map((item) => (
-              <button
+              <Link
                 key={item.name}
-                onClick={() => handleNavClick(item.href)}
+                href={item.href}
+                onClick={handleNavClick}
                 className="block w-full rounded-md px-3 py-2 text-left text-base font-medium text-foreground hover:bg-secondary/10"
               >
                 {item.name}
-              </button>
+              </Link>
             ))}
             <Button 
               className="mt-4 w-full" 
