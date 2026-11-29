@@ -1,0 +1,14 @@
+type Params = Record<string, string | number | boolean | undefined>
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void
+    dataLayer?: unknown[]
+  }
+}
+
+/** Envía un evento a GA4. No hace nada si GA no está cargado (sin ID o bloqueado). */
+export function trackEvent(name: string, params: Params = {}) {
+  if (typeof window === "undefined" || typeof window.gtag !== "function") return
+  window.gtag("event", name, params)
+}
