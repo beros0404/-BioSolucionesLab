@@ -3,29 +3,29 @@
 import Link from "next/link"
 import { Linkedin, Instagram, Mail, MapPin, Phone, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { trackEvent } from "@/lib/analytics"
 import Image from "next/image"
 
 const footerSections = [
   {
     title: "Empresa",
     links: [
-      { name: "Acerca de nosotros", href: "#about" },
-      { name: "Valores", href: "#values" },
-      { name: "Contacto", href: "#contact" },
+      { name: "Acerca de nosotros", href: "/about" },
+      { name: "Valores", href: "/values" },
+      { name: "Contacto", href: "/contact" },
     ],
   },
   {
     title: "Servicios",
     links: [
-      { name: "Investigación Científica", href: "#services" },
+      { name: "Investigación Científica", href: "/services" },
       { name: "Animales de Producción", href: "#services" },
-      { name: "Pruebas para la Industria", href: "#services" },
-      { name: "Solicitar Cotización", href: "#cotizacion" },
+      { name: "Pruebas para la Industria", href: "/#services" },
+      { name: "Solicitar Cotización", href: "/#cotizacion" },
     ],
   },
 ]
 
-// Mapeo de servicios a keys del Tabs
 const serviceKeys: { [key: string]: string } = {
   "Investigación Científica": "research",
   "Animales de Producción": "production", 
@@ -34,6 +34,7 @@ const serviceKeys: { [key: string]: string } = {
 
 export default function Footer() {
   const handleQuoteClick = () => {
+    trackEvent("click_quote_cta", { location: "footer" })
     const quoteSection = document.getElementById('cotizacion')
     if (quoteSection) {
       quoteSection.scrollIntoView({ behavior: "smooth" })
@@ -45,15 +46,12 @@ export default function Footer() {
     if (servicesSection) {
       servicesSection.scrollIntoView({ behavior: "smooth" })
       
-      // Activar la pestaña específica después del scroll
       setTimeout(() => {
         const serviceKey = serviceKeys[serviceName]
         
         if (serviceKey) {
-          // Guardar en sessionStorage para que el componente Services lo lea
           sessionStorage.setItem('activeServiceTab', serviceKey)
           
-          // Disparar evento personalizado para que Services se actualice
           window.dispatchEvent(new CustomEvent('serviceTabChange', { 
             detail: { mainTab: serviceKey } 
           }))
@@ -65,39 +63,26 @@ export default function Footer() {
   return (
     <footer className="border-t border-border bg-gradient-to-br from-slate-50 to-blue-50/30 w-full">
       <div className="w-full px-4 py-12 sm:px-6 lg:px-8">
-        {/* Main Footer Content */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-8 max-w-7xl mx-auto">
-          {/* Brand section */}
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-3 mb-4 group">
               <div className="flex items-center justify-center">
                 <Image
                   src="/logo.png"
                   alt="BIOSOLUCIONES LAB"
-                  width={160}
-                  height={45}
+                  width={300}
+                  height={90}
                   className="h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
             </Link>
             
-            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-              Líderes en diagnóstico molecular y análisis bioinformático.
-            </p>
+           
 
-            {/* Social Links */}
             <div className="flex items-center gap-2 mb-4">
+              
               <a
-                href="https://linkedin.com/company/biosoluciones-lab"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-gradient-to-br from-blue-600 to-blue-700 text-white hover:shadow-lg transform hover:scale-105 transition-all duration-300"
-                title="LinkedIn"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
-              <a
-                href="https://instagram.com/BiosolucionesLab1"
+                href="https://www.instagram.com/biosolucioneslab/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-lg bg-gradient-to-br from-pink-500 to-pink-600 text-white hover:shadow-lg transform hover:scale-105 transition-all duration-300"
@@ -124,7 +109,6 @@ export default function Footer() {
             </Button>
           </div>
 
-          {/* Navigation Sections */}
           <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
             {footerSections.map((section, index) => (
               <div key={index} className="group">
@@ -158,7 +142,6 @@ export default function Footer() {
             ))}
           </div>
 
-          {/* Contact Information */}
           <div className="lg:col-span-1">
             <h3 className="font-semibold text-foreground mb-3 text-sm uppercase tracking-wide">
               Contacto
@@ -180,10 +163,10 @@ export default function Footer() {
                 <Phone className="h-3 w-3 text-secondary mt-1 flex-shrink-0" />
                 <div>
                   <a 
-                    href="tel:+573206432957"
+                    href="tel:+573122807681"
                     className="text-xs text-muted-foreground hover:text-secondary transition-colors duration-200"
                   >
-                    +57 320 6432957
+                    +57 312 2807681
                   </a>
                 </div>
               </div>
@@ -199,17 +182,18 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Horario */}
             <div className="mt-4 p-3 rounded-lg bg-white/50 border border-white/50">
               <h4 className="font-medium text-foreground text-xs mb-1">Horario de Atención</h4>
               <p className="text-xs text-muted-foreground">
-                Lun - Vie: 8:00 AM - 6:00 PM
+                Lun-Vie: 8:00 AM - 5:00 PM
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Sábado: 8:00 AM - 12:00 PM
               </p>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <div className="border-t border-border/50 pt-6">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
             <div className="text-center md:text-left">
