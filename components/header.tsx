@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { trackEvent } from "@/lib/analytics"
 import Image from "next/image"
 
 const navigation = [
@@ -23,6 +24,7 @@ export default function Header() {
   }
 
   const handleQuoteClick = () => {
+    trackEvent("click_quote_cta", { location: "header" })
     if (window.location.pathname === "/") {
       const quoteSection = document.getElementById('cotizacion')
       if (quoteSection) {

@@ -3,6 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
+import { trackEvent } from "@/lib/analytics"
 import { 
   CheckCircle, 
   ArrowRight, 
@@ -277,6 +278,7 @@ const services = {
 }
 
 const scrollToContact = (service: string, subservice: string) => {
+  trackEvent('select_service', { service_line: service, service_name: subservice })
   const quoteSection = document.getElementById('cotizacion')
   if (quoteSection) {
     sessionStorage.setItem('quoteService', service)

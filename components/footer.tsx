@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { Linkedin, Instagram, Mail, MapPin, Phone, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { trackEvent } from "@/lib/analytics"
 import Image from "next/image"
 
 const footerSections = [
@@ -33,6 +34,7 @@ const serviceKeys: { [key: string]: string } = {
 
 export default function Footer() {
   const handleQuoteClick = () => {
+    trackEvent("click_quote_cta", { location: "footer" })
     const quoteSection = document.getElementById('cotizacion')
     if (quoteSection) {
       quoteSection.scrollIntoView({ behavior: "smooth" })

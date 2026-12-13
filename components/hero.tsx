@@ -1,10 +1,12 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
+import { trackEvent } from "@/lib/analytics"
 import { ArrowRight, Sparkles } from "lucide-react"
 
 export default function Hero() {
   const handleQuoteClick = () => {
+    trackEvent("click_quote_cta", { location: "hero" })
     const quoteSection = document.getElementById('cotizacion')
     if (quoteSection) {
       quoteSection.scrollIntoView({ behavior: "smooth" })
